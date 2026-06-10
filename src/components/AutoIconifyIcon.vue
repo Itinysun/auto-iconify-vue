@@ -111,8 +111,9 @@ function createSvgComponent(svgString: string): Component | null {
         alignItems: 'center',
         justifyContent: 'center',
       },
-      onVnodeMounted: (vnode: { el: Element | null }) => {
-        const svgEl = vnode.el?.querySelector('svg')
+      onVnodeMounted: (vnode: import('vue').VNode) => {
+        const el = vnode.el as Element | null
+        const svgEl = el?.querySelector?.('svg')
         if (!svgEl) return
         svgEl.setAttribute('width', '100%')
         svgEl.setAttribute('height', '100%')
