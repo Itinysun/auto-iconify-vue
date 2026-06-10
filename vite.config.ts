@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import dts from 'vite-plugin-dts'
 import { resolve } from 'node:path'
+import { builtinModules } from 'node:module'
 
 export default defineConfig({
   plugins: [
@@ -27,16 +28,10 @@ export default defineConfig({
         index: resolve(import.meta.dirname, 'src/index.ts'),
         'vite-plugin/index': resolve(import.meta.dirname, 'src/vite-plugin/index.ts'),
       },
-      formats: ['es', 'cjs'],
     },
     rollupOptions: {
-      external: (id: string) => {
-        if (id === 'vue') return true
-        if (id === 'vite') return true
-        if (id.startsWith('node:')) return true
-        if (id === 'fs' || id === 'path') return true
-        return false
-      },
+      external: (id: string) =>
+        id === 'vue' || id === 'vite' || id.startsWith('node:') || builtinModules.includes(id),
       output: [
         {
           format: 'es',

@@ -18,14 +18,11 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedIndexedAccess": true,
     "allowJs": false,
-    "baseUrl": ".",
     "paths": {
       "~/*": ["src/*"],
       "@/*": ["src/*"]
     },
-    "types": ["vite/client", "node", "vitest/globals"],
-    "declaration": true,
-    "declarationDir": "./lib"
+    "types": ["vite/client", "node", "vitest/globals"]
   },
   "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.tsx", "src/**/*.vue", "vite.config.ts", "vitest.config.ts"],
   "exclude": ["node_modules", "lib", "dist"]

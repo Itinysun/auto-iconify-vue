@@ -15,7 +15,7 @@ export default [
     },
   },
   {
-    files: ['**/*.{ts,tsx,vue}'],
+    files: ['**/*.vue'],
     languageOptions: {
       parser: vueParser,
       parserOptions: {
@@ -35,7 +35,22 @@ export default [
     },
   },
   {
-    files: ['tests/**/*.{js,ts}', '**/*.{test,spec}.{js,ts}'],
+    files: ['**/*.{ts,tsx}'],
+    languageOptions: {
+      parser: tsParser,
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+    },
+    plugins: { '@typescript-eslint': typescript },
+    rules: {
+      ...typescript.configs.recommended.rules,
+      '@typescript-eslint/no-explicit-any': 'warn',
+      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
+      'prefer-const': 'warn',
+    },
+  },
+  {
+    files: ['tests/**/*.{test,spec}.{ts,tsx}'],
     languageOptions: {
       parser: tsParser,
       ecmaVersion: 'latest',
