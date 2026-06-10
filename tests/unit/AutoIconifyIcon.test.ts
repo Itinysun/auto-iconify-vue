@@ -58,7 +58,9 @@ describe('AutoIconifyIcon', () => {
     } as Response)
 
     const wrapper = mount(AutoIconifyIcon, { props: { name: 'mdi:home' } })
-    await vi.waitFor(() => !wrapper.vm.isLoading)
+    await vi.waitFor(() => {
+      expect(wrapper.vm.isLoading).toBe(false)
+    })
     expect(wrapper.vm.hasError).toBe(false)
   })
 
@@ -70,7 +72,9 @@ describe('AutoIconifyIcon', () => {
     } as Response)
 
     const wrapper = mount(AutoIconifyIcon, { props: { name: 'mdi:evil' } })
-    await vi.waitFor(() => !wrapper.vm.isLoading)
+    await vi.waitFor(() => {
+      expect(wrapper.vm.isLoading).toBe(false)
+    })
     // 渲染后 DOM 中不应含 script 标签
     expect(wrapper.html()).not.toContain('<script')
   })
@@ -80,7 +84,9 @@ describe('AutoIconifyIcon', () => {
     const wrapper = mount(AutoIconifyIcon, {
       props: { name: 'mdi:notfound', autoDownload: false },
     })
-    await vi.waitFor(() => !wrapper.vm.isLoading)
+    await vi.waitFor(() => {
+      expect(wrapper.vm.isLoading).toBe(false)
+    })
     expect(wrapper.vm.hasError).toBe(true)
   })
 })

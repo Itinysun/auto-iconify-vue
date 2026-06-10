@@ -272,7 +272,7 @@ watchEffect(async () => {
   }
 
   await loadIcon(name)
-}, { flush: 'sync' })
+})
 
 // ── 当前渲染组件 ─────────────────────────────────────────────────
 const currentComponent = computed(() => {
@@ -282,14 +282,10 @@ const currentComponent = computed(() => {
 })
 
 // ── 公开接口 ─────────────────────────────────────────────────────
-// isLoading getter: 加载中时抛异常，让 vi.waitFor(() => !isLoading) 正确轮询
 defineExpose({
   iconName,
-  get isLoading() {
-    if (isLoading.value) throw new Error('[auto-iconify] Icon is still loading')
-    return false
-  },
-  get hasError() { return hasError.value },
+  isLoading: computed(() => isLoading.value),
+  hasError: computed(() => hasError.value),
   updateConfig: (newConfig: Partial<AutoIconifyConfig>) => Object.assign(config, newConfig),
   retryIcon: async () => {
     const name = iconName.value
