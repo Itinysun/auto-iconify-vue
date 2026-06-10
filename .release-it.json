@@ -1,0 +1,35 @@
+{
+  "git": {
+    "commitMessage": "chore: release v${version}",
+    "tagName": "v${version}",
+    "tagAnnotation": "Release v${version}",
+    "push": true,
+    "pushArgs": ["--follow-tags"],
+    "requireCleanWorkingDir": true,
+    "requireBranch": ["main", "master"],
+    "addUntrackedFiles": false
+  },
+  "github": {
+    "release": true,
+    "releaseName": "v${version}",
+    "autoGenerate": true,
+    "draft": false,
+    "preRelease": false
+  },
+  "npm": {
+    "publish": true,
+    "access": "public"
+  },
+  "plugins": {
+    "@release-it/conventional-changelog": {
+      "preset": "angular",
+      "infile": "CHANGELOG.md",
+      "header": "# Changelog\n\n所有重要的变更都会记录在这个文件中。\n"
+    }
+  },
+  "hooks": {
+    "before:init": ["pnpm run lint:check", "pnpm run typecheck"],
+    "before:release": ["pnpm run test:run"],
+    "after:bump": ["pnpm run build"]
+  }
+}
