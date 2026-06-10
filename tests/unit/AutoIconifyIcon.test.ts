@@ -65,7 +65,7 @@ describe('AutoIconifyIcon', () => {
   })
 
   it('XSS: 净化 SVG 中的 script 标签', async () => {
-    const maliciousSvg = '<svg xmlns="http://www.w3.org/2000/svg"><script>alert("xss")<\/script><path d="M0 0"/></svg>'
+    const maliciousSvg = '<svg xmlns="http://www.w3.org/2000/svg"><script>alert("xss")</script><path d="M0 0"/></svg>'
     vi.mocked(fetch).mockResolvedValueOnce({
       ok: true,
       text: async () => maliciousSvg,

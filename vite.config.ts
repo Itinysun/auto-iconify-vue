@@ -13,6 +13,9 @@ export default defineConfig({
       include: ['src/**/*'],
       exclude: ['src/**/*.test.ts', 'src/**/*.spec.ts'],
       tsconfigPath: './tsconfig.json',
+      compilerOptions: {
+        rootDir: './src',
+      },
     }),
   ],
   resolve: {
