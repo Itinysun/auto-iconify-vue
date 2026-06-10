@@ -1,0 +1,77 @@
+{
+  "name": "auto-iconify-vue",
+  "version": "1.0.0",
+  "description": "高性能 Vue 3 图标组件库，支持 SVG 缓存、自动下载和智能状态管理",
+  "type": "module",
+  "main": "./lib/index.js",
+  "module": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js",
+      "require": "./lib/index.cjs"
+    },
+    "./vite-plugin": {
+      "types": "./lib/vite-plugin/index.d.ts",
+      "import": "./lib/vite-plugin/index.js",
+      "require": "./lib/vite-plugin/index.cjs"
+    },
+    "./style.css": "./lib/auto-iconify-vue.css"
+  },
+  "files": ["lib", "src", "*.md", "CHANGELOG.md"],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "typecheck": "vue-tsc --noEmit",
+    "lint": "eslint . --fix",
+    "lint:check": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest run --coverage",
+    "clean": "rm -rf lib dist node_modules/.cache",
+    "release": "release-it",
+    "release:dry": "release-it --dry-run",
+    "prepublishOnly": "pnpm run clean && pnpm run typecheck && pnpm run lint:check && pnpm run test:run && pnpm run build"
+  },
+  "keywords": ["vue", "vue3", "icon", "svg", "cache", "iconify", "performance", "typescript"],
+  "author": "",
+  "license": "MIT",
+  "peerDependencies": {
+    "vite": "^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0",
+    "vue": "^3.2.0"
+  },
+  "peerDependenciesMeta": {
+    "vite": { "optional": true }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@release-it/conventional-changelog": "^11.0.1",
+    "@types/node": "^25.9.2",
+    "@typescript-eslint/eslint-plugin": "^8.61.0",
+    "@typescript-eslint/parser": "^8.61.0",
+    "@vitejs/plugin-vue": "^6.0.7",
+    "@vitest/coverage-v8": "^4.1.8",
+    "@vue/test-utils": "^2.4.11",
+    "eslint": "^10.4.1",
+    "eslint-plugin-vue": "^10.9.2",
+    "jsdom": "^29.1.1",
+    "prettier": "^3.8.4",
+    "release-it": "^20.2.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.16",
+    "vite-plugin-dts": "^5.0.2",
+    "vitest": "^4.1.8",
+    "vue": "^3.5.35",
+    "vue-eslint-parser": "^10.4.1",
+    "vue-tsc": "^3.3.4"
+  },
+  "engines": { "node": ">=20.0.0" }
+}
